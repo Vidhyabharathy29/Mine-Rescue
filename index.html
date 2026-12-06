@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MINE RESCUE — Underground Survival Platformer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Game Frame -->
+    <div id="game-wrapper" class="game-wrapper">
+      <canvas id="game-canvas" width="960" height="540" aria-label="Mine Rescue Game Canvas"></canvas>
+
+      <!-- In-Game HUD -->
+      <div id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-left">
+          <div class="hud-panel">
+            <div class="bar-row">
+              <span class="bar-label" title="Health">HP</span>
+              <div class="bar-track">
+                <div id="hud-hp-fill" class="bar-fill hp-fill" style="width: 100%"></div>
+              </div>
+              <span id="hud-hp-text" class="bar-value">100</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" title="Oxygen">O2</span>
+              <div class="bar-track">
+                <div id="hud-o2-fill" class="bar-fill o2-fill" style="width: 100%"></div>
+              </div>
+              <span id="hud-o2-text" class="bar-value">100%</span>
+            </div>
+          </div>
+          <div class="hud-panel hud-lives" title="Lives Remaining">
+            <span class="hud-icon">♥</span>
+            <span id="hud-lives">3</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-level-badge">
+            <span id="hud-level-name">LEVEL 1</span>
+          </div>
+          <div class="hud-objectives">
+            <span class="obj-chip" title="Diamonds Collected">
+              <span class="chip-icon diamond">◆</span>
+              <span id="hud-diamonds">0/0</span>
+            </span>
+            <span class="obj-chip" title="Miners Rescued">
+              <span class="chip-icon miner">⛑</span>
+              <span id="hud-miners">0/1</span>
+            </span>
+            <span id="hud-key-chip" class="obj-chip key-locked" title="Exit Key">
+              <span class="chip-icon key">🗝</span>
+              <span id="hud-key">0/1</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-panel hud-score-box">
+            <div class="score-label">SCORE</div>
+            <div id="hud-score" class="score-value">0</div>
+          </div>
+          <button id="btn-hud-sound" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause (ESC)" aria-label="Pause Game">⏸</button>
+        </div>
+      </div>
+
+      <!-- Contextual Interaction / Status Prompt -->
+      <div id="game-prompt" class="game-prompt hidden">Press E to Rescue Miner!</div>
+
+      <!-- Main Menu Overlay -->
+      <div id="screen-menu" class="overlay active">
+        <div class="menu-card">
+          <div class="title-badge">UNDERGROUND SURVIVAL PLATFORMER</div>
+          <h1 class="game-title">MINE <span>RESCUE</span></h1>
+          <p class="story-blurb">
+            A cave-in has trapped miners deep underground. Navigate crumbling shafts,
+            manage your oxygen, dodge hazards, unlock the blast doors, and bring everyone home.
+          </p>
+
+          <div class="highscore-banner">
+            <span class="hs-label">HIGH SCORE</span>
+            <span id="menu-highscore" class="hs-value">0</span>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">▶ PLAY GAME</button>
+            <button id="btn-levels" class="btn btn-secondary" type="button">🗺 LEVEL SELECT</button>
+            <button id="btn-instructions" class="btn btn-secondary" type="button">📖 INSTRUCTIONS</button>
+            <button id="btn-menu-sound" class="btn btn-outline" type="button">🔊 SOUND: ON</button>
+          </div>
+
+          <div class="menu-footer-tip">
+            Move: <strong>A / D</strong> or <strong>Arrows</strong> · Jump: <strong>Space</strong> · Rescue: <strong>E</strong> · Pause: <strong>ESC</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Selection Overlay -->
+      <div id="screen-levels" class="overlay">
+        <div class="modal-card wide">
+          <div class="modal-header">
+            <h2>SELECT SECTOR</h2>
+            <button id="btn-levels-back" class="btn btn-small btn-outline" type="button">← BACK</button>
+          </div>
+          <div id="level-grid" class="level-grid"></div>
+        </div>
+      </div>
+
+      <!-- Instructions Overlay -->
+      <div id="screen-instructions" class="overlay">
+        <div class="modal-card wide">
+          <div class="modal-header">
+            <h2>RESCUE BRIEFING</h2>
+            <button id="btn-instructions-back" class="btn btn-small btn-outline" type="button">← BACK</button>
+          </div>
+          <div class="instructions-grid">
+            <div class="instr-block">
+              <h3>CONTROLS</h3>
+              <ul>
+                <li><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> — Move Left / Right</li>
+                <li><kbd>Space</kbd> (or <kbd>W</kbd> / <kbd>↑</kbd>) — Jump</li>
+                <li><kbd>E</kbd> — Rescue trapped miner / Enter exit</li>
+                <li><kbd>ESC</kbd> — Pause / Resume</li>
+                <li><strong>Mobile</strong> — On-screen touch controls</li>
+              </ul>
+            </div>
+            <div class="instr-block">
+              <h3>SURVIVAL &amp; HAZARDS</h3>
+              <ul>
+                <li><strong>Oxygen (O2):</strong> Drains continuously. Pick up cyan O2 tanks to refill!</li>
+                <li><strong>Health &amp; Lives:</strong> Avoid cave bats, crawlers, lava, falling rocks, and traps.</li>
+                <li><strong>Collapsing Bridges:</strong> Cracked planks shake and collapse shortly after stepping on them.</li>
+                <li><strong>Mine Carts:</strong> Hop onto moving rail carts to cross deep chasms in Level 3.</li>
+              </ul>
+            </div>
+            <div class="instr-block full-span">
+              <h3>OBJECTIVES &amp; SCORING</h3>
+              <p>
+                In every sector: <strong>(1)</strong> Rescue all trapped miners with <kbd>E</kbd>,
+                <strong>(2)</strong> Collect the Golden Exit Key, and <strong>(3)</strong> Reach the Exit Blast Door.
+                Earn points for diamonds (+100), keys (+250), rescued miners (+500), and an Oxygen Bonus (+10 per 1% O2 left)!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="screen-pause" class="overlay">
+        <div class="modal-card">
+          <h2>GAME PAUSED</h2>
+          <p class="subtitle">Take a breath — oxygen depletion is suspended.</p>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">▶ RESUME</button>
+            <button id="btn-pause-restart" class="btn btn-secondary" type="button">↻ RESTART LEVEL</button>
+            <button id="btn-pause-sound" class="btn btn-outline" type="button">🔊 SOUND: ON</button>
+            <button id="btn-pause-levels" class="btn btn-outline" type="button">🗺 LEVEL SELECT</button>
+            <button id="btn-pause-menu" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Completed Overlay -->
+      <div id="screen-level-complete" class="overlay">
+        <div class="modal-card">
+          <div class="status-pill success">SECTOR CLEARED</div>
+          <h2 id="lc-title">LEVEL 1 COMPLETE!</h2>
+          <div class="stats-table">
+            <div class="stat-row"><span>Diamonds Collected</span><strong id="lc-diamonds">0 / 0</strong></div>
+            <div class="stat-row"><span>Miners Rescued</span><strong id="lc-miners">0 / 0</strong></div>
+            <div class="stat-row"><span>Oxygen Bonus</span><strong id="lc-o2-bonus">+0</strong></div>
+            <div class="stat-row"><span>Level Clear Bonus</span><strong id="lc-clear-bonus">+0</strong></div>
+            <div class="stat-row total"><span>Total Score</span><strong id="lc-total-score">0</strong></div>
+            <div class="stat-row"><span>High Score</span><strong id="lc-high-score">0</strong></div>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL →</button>
+            <button id="btn-lc-replay" class="btn btn-secondary" type="button">↻ REPLAY LEVEL</button>
+            <button id="btn-lc-menu" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="screen-gameover" class="overlay">
+        <div class="modal-card">
+          <div class="status-pill danger">MISSION FAILED</div>
+          <h2>GAME OVER</h2>
+          <p id="go-reason" class="subtitle">You ran out of lives in the depths.</p>
+          <div class="stats-table">
+            <div class="stat-row"><span>Final Score</span><strong id="go-score">0</strong></div>
+            <div class="stat-row"><span>High Score</span><strong id="go-highscore">0</strong></div>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-go-retry" class="btn btn-primary" type="button">↻ TRY AGAIN</button>
+            <button id="btn-go-levels" class="btn btn-secondary" type="button">🗺 LEVEL SELECT</button>
+            <button id="btn-go-menu" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Victory Overlay -->
+      <div id="screen-victory" class="overlay">
+        <div class="modal-card">
+          <div class="status-pill victory">ALL MINERS SAVED</div>
+          <h2>FINAL VICTORY!</h2>
+          <p class="subtitle">
+            Every trapped miner has been rescued from the deep collapse. Heroic work!
+          </p>
+          <div class="stats-table">
+            <div class="stat-row"><span>Final Oxygen Bonus</span><strong id="vic-o2-bonus">+0</strong></div>
+            <div class="stat-row total"><span>Campaign Score</span><strong id="vic-total-score">0</strong></div>
+            <div class="stat-row"><span>Saved High Score</span><strong id="vic-high-score">0</strong></div>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-vic-play-again" class="btn btn-primary" type="button">▶ PLAY FROM LEVEL 1</button>
+            <button id="btn-vic-levels" class="btn btn-secondary" type="button">🗺 LEVEL SELECT</button>
+            <button id="btn-vic-menu" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touch-controls" class="touch-controls hidden" aria-label="Touch Controls">
+        <div class="touch-left">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">◀</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">▶</button>
+        </div>
+        <div class="touch-right">
+          <button id="touch-interact" class="touch-btn action-btn" type="button" aria-label="Rescue or Interact">E</button>
+          <button id="touch-jump" class="touch-btn jump-btn" type="button" aria-label="Jump">▲</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ordered scripts (works seamlessly on both file:// and http://) -->
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
