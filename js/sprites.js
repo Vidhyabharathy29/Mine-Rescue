@@ -136,6 +136,23 @@
       ctx.fillRect(x, y + 6 + wave * 0.4, 32, 8);
       ctx.fillStyle = '#facc15';
       ctx.fillRect(x + ((col * 9 + Math.floor(time * 12)) % 22), y + 8 + wave * 0.3, 6, 3);
+    } else if (kind === 'J') {
+      // Spring jump pad (launches player high)
+      const pulse = 0.7 + 0.3 * Math.sin(time * 6 + col);
+      drawPixelRect(ctx, x + 2, y + 26, 28, 6, '#334155');
+      drawPixelRect(ctx, x + 8, y + 20, 16, 6, '#64748b');
+      drawPixelRect(ctx, x + 4, y + 14, 24, 6, '#f59e0b');
+      drawPixelRect(ctx, x + 6, y + 15, 20, 2, '#fde68a');
+      ctx.save();
+      ctx.globalAlpha = 0.75 * pulse;
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath();
+      ctx.moveTo(x + 16, y + 4);
+      ctx.lineTo(x + 22, y + 11);
+      ctx.lineTo(x + 10, y + 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
     } else if (kind === 'G') {
       // Glowing crystal cluster decoration (non-solid)
       const glow = 0.65 + 0.35 * Math.sin(time * 3 + col);

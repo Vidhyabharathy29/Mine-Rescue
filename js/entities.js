@@ -24,6 +24,8 @@
       onGround: false,
       coyoteTimer: 0,
       jumpBufferTimer: 0,
+      jumpsLeft: 2,
+      maxJumps: 2,
       hp: 100,
       maxHp: 100,
       oxygen: 100,

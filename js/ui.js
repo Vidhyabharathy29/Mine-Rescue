@@ -318,7 +318,7 @@
         } else if (code === 'Space' || code === 'ArrowUp' || code === 'KeyW') {
           e.preventDefault();
           this.game.setControl('jump', pressed);
-        } else if (code === 'KeyE') {
+        } else if (code === 'Enter' || code === 'NumpadEnter') {
           e.preventDefault();
           this.game.setControl('interact', pressed);
         }

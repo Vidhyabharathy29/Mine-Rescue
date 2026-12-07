@@ -21,15 +21,27 @@
     };
   }
 
+  function getMaxLevels() {
+    return (global.MineRescueLevels && global.MineRescueLevels.length) || 4;
+  }
+
   function loadProgress() {
     try {
       const raw = global.localStorage.getItem(STORAGE_KEY);
       if (!raw) return cloneDefault();
       const parsed = JSON.parse(raw);
+      const maxLevel = getMaxLevels();
+      const completed = Array.isArray(parsed.completedLevels) ? parsed.completedLevels.slice() : [];
+      let unlocked = Number.isFinite(parsed.unlockedLevel) ? Math.min(maxLevel, Math.max(1, parsed.unlockedLevel)) : 1;
+      for (const lvlId of completed) {
+        if (lvlId >= unlocked && lvlId < maxLevel) {
+          unlocked = lvlId + 1;
+        }
+      }
       return {
         highScore: Number.isFinite(parsed.highScore) ? Math.max(0, parsed.highScore) : 0,
-        unlockedLevel: Number.isFinite(parsed.unlockedLevel) ? Math.min(3, Math.max(1, parsed.unlockedLevel)) : 1,
-        completedLevels: Array.isArray(parsed.completedLevels) ? parsed.completedLevels.slice() : [],
+        unlockedLevel: unlocked,
+        completedLevels: completed,
         soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
         levelStats: parsed.levelStats && typeof parsed.levelStats === 'object' ? parsed.levelStats : {}
       };
@@ -53,7 +65,8 @@
       save.completedLevels.push(levelId);
       save.completedLevels.sort((a, b) => a - b);
     }
-    if (levelId >= save.unlockedLevel && levelId < 3) {
+    const maxLevel = getMaxLevels();
+    if (levelId >= save.unlockedLevel && levelId < maxLevel) {
       save.unlockedLevel = levelId + 1;
     }
     if (stats.totalScore > save.highScore) {

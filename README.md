@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | Move Left / Right | `A` / `D` or `←` / `→` | On-screen `◀` / `▶` buttons |
 | Jump | `Space` (or `W` / `↑`) | On-screen `▲` button |
-| Rescue Miner / Interact | `E` | On-screen `E` button |
+| Rescue Miner / Interact | `Enter` | On-screen `⏎` button |
 | Pause / Resume | `ESC` | Top-right `⏸` button |
 | Toggle Sound | Menu / HUD Sound Button | Top-right `🔊` button |
 
@@ -27,9 +27,10 @@
 
 1. **Level 1 – Abandoned Mine**: Learn movement, jumping across gaps, collecting diamonds, refilling oxygen, rescuing a trapped miner, and unlocking the exit blast door with the key.
 2. **Level 2 – Collapsing Caverns**: Navigate crumbling wooden bridges above magma pools, dodge ceiling falling rocks and cave enemies, manage faster oxygen depletion, rescue the trapped miner, and reach the exit.
-3. **Level 3 – Deep Mine Rescue**: Ride the rail-mounted mine cart over a lava chasm, evade faster bats, crawlers, and saw traps, rescue all 3 trapped miners under tighter oxygen limits, collect the key, and climb to the final blast exit.
+3. **Level 3 – Deep Rail Crossing**: Moderate challenge — ride the mine cart across the chasm, evade bats and crawlers, rescue 2 trapped miners, grab the upper-ledge key, and unlock the sector exit.
+4. **Level 4 – Abyssal Core Escape**: Final extraction — survive moving saw-drills, collapsing platforms, and falling rocks while rescuing all 3 trapped miners and climbing to the upper blast exit.
 
-Completing Level 1 unlocks Level 2, and completing Level 2 unlocks Level 3. High scores, unlocked sectors, completed levels, and sound preferences are saved automatically in `localStorage`.
+Completing each level unlocks the next (1 → 2 → 3 → 4). High scores, unlocked sectors, completed levels, and sound preferences are saved automatically in `localStorage`.
 
 ## Scoring
 
@@ -52,7 +53,7 @@ mine-rescue/
     ├── audio.js        # Web Audio API cave ambience and sound effects
     ├── sprites.js      # Programmatic pixel-art tiles, characters, and hazards
     ├── entities.js     # Reusable player, enemy, hazard, and cart logic
-    ├── levels.js       # Tile maps and entity layouts for Levels 1–3
+    ├── levels.js       # Tile maps and entity layouts for Levels 1–4
     ├── game.js         # Core game loop, physics, collision, oxygen, scoring
     ├── ui.js           # Screen transitions, HUD updates, keyboard & touch input
     └── main.js         # Application bootstrap

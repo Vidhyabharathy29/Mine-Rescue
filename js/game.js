@@ -309,9 +309,10 @@
         p.x += p.ridingCart.dx;
       }
 
-      // Jump buffering & coyote time
+      // Jump buffering, coyote time & double jump
       if (p.onGround) {
         p.coyoteTimer = 0.1;
+        p.jumpsLeft = p.maxJumps;
       } else {
         p.coyoteTimer = Math.max(0, p.coyoteTimer - dt);
       }
@@ -327,9 +328,18 @@
         p.onGround = false;
         p.coyoteTimer = 0;
         p.jumpBufferTimer = 0;
+        p.jumpsLeft = p.maxJumps - 1;
         p.ridingCart = null;
         Audio.playJump();
         this.spawnParticles(p.x + p.w / 2, p.y + p.h, '#94a3b8', 5);
+      } else if (this.jumpJustPressed && p.jumpsLeft > 0) {
+        p.vy = JUMP_VEL * 0.94;
+        p.onGround = false;
+        p.jumpBufferTimer = 0;
+        p.jumpsLeft -= 1;
+        p.ridingCart = null;
+        Audio.playJump();
+        this.spawnParticles(p.x + p.w / 2, p.y + p.h, '#38bdf8', 7);
       }
 
       // Gravity
@@ -345,6 +355,9 @@
       p.onGround = false;
       p.ridingCart = null;
       this.resolveVerticalCollisions(p, prevBottom);
+      if (p.onGround) {
+        p.jumpsLeft = p.maxJumps;
+      }
 
       // Pit fall check
       if (p.y > this.worldH + 36) {
@@ -552,6 +565,18 @@
               return;
             }
           }
+          if (tile === 'J' && p.vy >= -40) {
+            const padBox = { x: c * TILE + 2, y: r * TILE + 14, w: TILE - 4, h: 18 };
+            if (Entities.aabbOverlap(p, padBox)) {
+              p.vy = -660;
+              p.onGround = false;
+              p.jumpsLeft = 1;
+              p.ridingCart = null;
+              Audio.playPickup();
+              this.spawnParticles(c * TILE + 16, r * TILE + 16, '#34d399', 10);
+              return;
+            }
+          }
         }
       }
     }
@@ -625,7 +650,7 @@
         const mCy = miner.y + miner.h / 2;
         const dist = Math.hypot(pCx - mCx, pCy - mCy);
         if (dist <= 52) {
-          promptText = `Press E to rescue ${miner.name}!`;
+          promptText = `Press Enter to rescue ${miner.name}!`;
           if (this.interactJustPressed) {
             miner.rescued = true;
             this.score += 500;
