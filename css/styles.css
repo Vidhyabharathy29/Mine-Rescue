@@ -160,7 +160,6 @@ body {
   font-size: 15px;
   color: #fb7185;
 }
-
 .hud-level-badge {
   background: rgba(11, 15, 24, 0.85);
   border: 1px solid rgba(251, 191, 36, 0.5);
@@ -171,12 +170,10 @@ body {
   letter-spacing: 0.08em;
   color: var(--accent-amber);
 }
-
 .hud-objectives {
   display: flex;
   gap: 6px;
 }
-
 .obj-chip {
   display: inline-flex;
   align-items: center;
