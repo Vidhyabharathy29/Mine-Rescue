@@ -1,15 +1,12 @@
 (function (global) {
   'use strict';
-
   const TILE = 32;
-
   function makeCanvas(w, h) {
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
     return c;
   }
-
   function drawPixelRect(ctx, x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
