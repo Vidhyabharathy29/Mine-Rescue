@@ -285,5 +285,6 @@
       ]
     }
   ];
+  
   global.MineRescueLevels = LEVEL_DEFINITIONS;
 })(window);

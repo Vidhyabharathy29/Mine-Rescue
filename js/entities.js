@@ -67,7 +67,6 @@
       damage: cfg.damage || 30
     };
   }
-
   function createCollapsingPlatform(col, row, widthTiles) {
     return {
       x: col * TILE,
@@ -79,7 +78,6 @@
       fallTimer: 0
     };
   }
-
   function createMineCart(cfg) {
     return {
       x: cfg.startCol * TILE,
@@ -92,7 +90,6 @@
       dx: 0
     };
   }
-
   function createCollectible(kind, col, row) {
     return {
       kind, // 'diamond' | 'key' | 'oxygen' | 'medkit'
@@ -103,7 +100,6 @@
       collected: false
     };
   }
-
   function createMiner(col, row, name) {
     return {
       x: col * TILE + 4,
