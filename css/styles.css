@@ -104,11 +104,9 @@ body {
   align-items: center;
   gap: 6px;
 }
-
 .bar-row + .bar-row {
   margin-top: 4px;
 }
-
 .bar-label {
   font-family: var(--font-mono);
   font-size: 11px;
