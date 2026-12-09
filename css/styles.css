@@ -227,16 +227,13 @@ body {
   justify-content: center;
   transition: transform 0.1s, border-color 0.15s, background 0.15s;
 }
-
 .icon-btn:hover {
   border-color: var(--accent-amber);
   background: rgba(30, 41, 59, 0.95);
 }
-
 .icon-btn:active {
   transform: scale(0.94);
 }
-
 /* Contextual Prompt */
 .game-prompt {
   position: absolute;
