@@ -59,7 +59,6 @@
       collapsingPlatforms: [],
       mineCarts: []
     },
-
     {
       id: 2,
       name: 'LEVEL 2: COLLAPSING CAVERNS',
@@ -133,7 +132,6 @@
       ],
       mineCarts: []
     },
-
     {
       id: 3,
       name: 'LEVEL 3: DEEP RAIL CROSSING',
