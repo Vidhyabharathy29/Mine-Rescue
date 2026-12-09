@@ -110,7 +110,6 @@
       rescued: false
     };
   }
-
   function createExitDoor(col, row) {
     return {
       x: col * TILE,

@@ -59,7 +59,6 @@
     }
     return c;
   }
-
   function createSupportTile() {
     const c = makeCanvas(TILE, TILE);
     const ctx = c.getContext('2d');
@@ -69,7 +68,6 @@
     drawPixelRect(ctx, 8, 22, 16, 4, '#3a2314');
     return c;
   }
-
   const cache = {
     initialized: false,
     stone: null,
@@ -79,7 +77,6 @@
     crackedWood: null,
     support: null
   };
-
   function initTiles() {
     if (cache.initialized) return;
     cache.stone = createStoneTile('plain');
