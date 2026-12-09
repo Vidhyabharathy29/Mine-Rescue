@@ -144,7 +144,6 @@ body {
   from { opacity: 0.75; }
   to { opacity: 1; }
 }
-
 .bar-value {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -152,7 +151,6 @@ body {
   min-width: 34px;
   text-align: right;
 }
-
 .hud-lives {
   display: flex;
   align-items: center;
