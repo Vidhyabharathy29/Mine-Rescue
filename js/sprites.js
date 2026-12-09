@@ -21,12 +21,10 @@
     drawPixelRect(ctx, 17, 2, 13, 10, '#3b4456');
     drawPixelRect(ctx, 2, 16, 16, 14, '#323a49');
     drawPixelRect(ctx, 20, 14, 10, 16, '#394253');
-
     // Highlights
     drawPixelRect(ctx, 2, 2, 13, 2, '#4b556b');
     drawPixelRect(ctx, 17, 2, 13, 2, '#515c73');
     drawPixelRect(ctx, 2, 16, 16, 2, '#475166');
-
     if (variant === 'top') {
       drawPixelRect(ctx, 0, 0, 32, 4, '#5e6b85');
       drawPixelRect(ctx, 0, 4, 32, 2, '#434d61');
@@ -35,7 +33,6 @@
       drawPixelRect(ctx, 22, 18, 4, 4, '#fbbf24');
       drawPixelRect(ctx, 8, 22, 3, 3, '#38bdf8');
     }
-
     return c;
   }
 

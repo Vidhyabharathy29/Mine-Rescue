@@ -252,7 +252,6 @@ body {
   z-index: 12;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
-
 /* Overlays */
 .overlay {
   position: absolute;
@@ -265,7 +264,6 @@ body {
   padding: 10px;
   z-index: 20;
 }
-
 .overlay.active {
   display: flex;
 }
