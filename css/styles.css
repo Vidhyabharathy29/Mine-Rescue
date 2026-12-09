@@ -136,12 +136,10 @@ body {
 .o2-fill {
   background: linear-gradient(90deg, #0284c7, #22d3ee);
 }
-
 .o2-fill.low {
   background: linear-gradient(90deg, #e11d48, #fb923c);
   animation: pulseWarn 0.55s infinite alternate;
 }
-
 @keyframes pulseWarn {
   from { opacity: 0.75; }
   to { opacity: 1; }
