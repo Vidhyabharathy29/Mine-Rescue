@@ -126,16 +126,13 @@ body {
   height: 100%;
   transition: width 0.12s linear;
 }
-
 .hp-fill {
   background: linear-gradient(90deg, #ef4444, #22c55e);
 }
-
 .hp-fill.low {
   background: linear-gradient(90deg, #b91c1c, #f43f5e);
   animation: pulseWarn 0.7s infinite alternate;
 }
-
 .o2-fill {
   background: linear-gradient(90deg, #0284c7, #22d3ee);
 }
