@@ -140,7 +140,6 @@
       }
     }
   }
-
   function updateFallingRock(rock, player, isSolidAtPoint, dt, onFallSound) {
     if (rock.state === 'idle') {
       const rockCx = rock.x + rock.w / 2;
