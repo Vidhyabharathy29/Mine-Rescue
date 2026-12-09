@@ -85,16 +85,13 @@ body {
   align-items: center;
   gap: 8px;
 }
-
 .hud-center {
   flex-direction: column;
   gap: 4px;
 }
-
 .hud-right {
   pointer-events: auto;
 }
-
 .hud-panel {
   background: rgba(11, 15, 24, 0.82);
   border: 1px solid rgba(71, 85, 105, 0.7);
@@ -102,7 +99,6 @@ body {
   padding: 6px 10px;
   backdrop-filter: blur(4px);
 }
-
 .bar-row {
   display: flex;
   align-items: center;
