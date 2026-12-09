@@ -14,8 +14,7 @@
   --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Consolas", "Cascadia Mono", ui-monospace, monospace;
 }
-
-* {
+*{
   box-sizing: border-box;
   margin: 0;
   padding: 0;
