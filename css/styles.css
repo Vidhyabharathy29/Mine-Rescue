@@ -267,7 +267,6 @@ body {
 .overlay.active {
   display: flex;
 }
-
 .menu-card,
 .modal-card {
   width: min(440px, 100%);
@@ -280,12 +279,10 @@ body {
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8);
   text-align: center;
 }
-
 .modal-card.wide {
   width: min(740px, 100%);
   text-align: left;
 }
-
 .title-badge {
   display: inline-block;
   font-family: var(--font-mono);
