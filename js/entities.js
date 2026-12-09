@@ -1,8 +1,6 @@
 (function (global) {
   'use strict';
-
   const TILE = 32;
-
   function aabbOverlap(a, b) {
     return (
       a.x < b.x + b.w &&
