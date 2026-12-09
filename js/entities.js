@@ -9,7 +9,6 @@
       a.y + a.h > b.y
     );
   }
-
   function createPlayer(spawnX, spawnY) {
     return {
       x: spawnX,
@@ -34,7 +33,6 @@
       ridingCart: null
     };
   }
-
   function createEnemy(cfg) {
     const startX = cfg.col * TILE;
     const startY = cfg.row * TILE;

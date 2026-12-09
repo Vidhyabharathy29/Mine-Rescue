@@ -11,12 +11,10 @@
     ctx.fillStyle = color;
     ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   }
-
   // Build crisp 32x32 stone tile
   function createStoneTile(variant) {
     const c = makeCanvas(TILE, TILE);
     const ctx = c.getContext('2d');
-
     drawPixelRect(ctx, 0, 0, 32, 32, '#2a303c');
     // Rock blocks
     drawPixelRect(ctx, 2, 2, 13, 12, '#353d4d');
