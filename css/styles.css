@@ -296,7 +296,6 @@ body {
   padding: 3px 10px;
   margin-bottom: 6px;
 }
-
 .game-title {
   font-size: clamp(26px, 4vw, 38px);
   font-weight: 900;
