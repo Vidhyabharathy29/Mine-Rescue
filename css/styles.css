@@ -198,25 +198,21 @@ body {
   color: #fef08a;
   opacity: 1;
 }
-
 .hud-score-box {
   text-align: right;
   min-width: 82px;
 }
-
 .score-label {
   font-size: 9px;
   letter-spacing: 0.1em;
   color: var(--text-muted);
 }
-
 .score-value {
   font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 800;
   color: var(--accent-amber);
 }
-
 .icon-btn {
   width: 34px;
   height: 34px;
