@@ -118,7 +118,6 @@
       h: 64
     };
   }
-
   function updateEnemy(enemy, dt) {
     enemy.x += enemy.vx * dt;
     enemy.y += enemy.vy * dt;
